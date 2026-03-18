@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Providencia Inicial - Prescripción Adquisitiva</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        #previsualizacion {
+            white-space: pre-wrap;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 12pt;
+            line-height: 1.5;
+            color: #000;
+            text-align: justify;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50 py-8 px-4">
+    <div class="max-w-7xl mx-auto">
+        <!-- Encabezado -->
+        <div class="bg-gradient-to-br from-slate-800 via-slate-700 to-slate-900 rounded-t-sm px-8 py-8 border-b-2 border-blue-400">
+            <h1 class="text-2xl font-bold text-white uppercase tracking-wide">Generador de Providencia Inicial</h1>
+            <p class="text-sm text-gray-300 mt-2">Prescripción Adquisitiva de Dominio</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Panel de Formulario -->
+            <div class="bg-white rounded-b-sm lg:rounded-sm shadow-md border border-gray-200">
+                <div class="p-8 space-y-8 max-h-[calc(100vh-120px)] overflow-y-auto">
+                    <!-- Alerta informativa -->
+                    <div class="bg-gray-50 border-l-2 border-blue-300 p-4 rounded-sm">
+                        <p class="text-xs text-gray-700">
+                            <span class="font-semibold">Instrucciones:</span> Complete todos los campos marcados con (*). La providencia se generará automáticamente.
+                        </p>
+                    </div>
+
+                    <!-- Sección: Datos del Expediente -->
+                    <div class="space-y-4">
+                        <div class="border-l-2 border-blue-300 pl-6">
+                            <h2 class="text-sm font-semibold text-gray-900 uppercase tracking-wider mb-4">Datos del Expediente</h2>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <label for="numeroProvidencia" class="block text-xs font-medium text-gray-600 uppercase tracking-wide mb-2">
+                                        Número de Providencia <span class="text-red-600">*</span>
+                                    </label>
+                                    <input type="text" id="numeroProvidencia" placeholder="Completar aquí" 
+                                        class="w-full px-4 py-2.5 border border-gray-300 rounded-sm focus:outline-none focus:border-gray-500 transition-colors text-sm">
+                                </div>
+
+                                <div>
+                                    <label for="lugar" class="block text-xs font-medium text-gray-600 uppercase tracking-wide mb-2">
+                                        Lugar <span class="text-red-600">*</span>
+                                    </label>
+                                    <input type="text" id="lugar" placeholder="Completar aquí" 
+                                        class="w-full px-4 py-2.5 border border-gray-300 rounded-sm focus:outline-none focus:border-gray-500 transition-colors text-sm">
+                                </div>
+
+                                <div>
+                                    <label for="fechaProvidencia" class="block text-xs font-medium text-gray-600 uppercase tracking-wide mb-2">
+                                        Fecha de la Providencia <span class="text-red-600">*</span>
+                                    </label>
+                                    <input type="date" id="fechaProvidencia" 
+                                        class="w-full px-4 py-2.5 border border-gray-300 rounded-sm focus:outline-none focus:border-gray-500 transition-colors text-sm">
+                                </div>
+
+                                <div>
+                                    <label for="numeroExpediente" class="block text-xs font-medium text-gray-600 uppercase tracking-wide mb-2">
+                                        Número de Expediente <span class="text-red-600">*</span>
+                                    </label>
+                                    <input type="text" id="numeroExpediente" placeholder="Completar aquí" 
+                                        class="w-full px-4 py-2.5 border border-gray-300 rounded-sm focus:outline-none focus:border-gray-500 transition-colors text-sm">
+                                    <p class="text-xs text-gray-600 mt-1">Formato sugerido: XXXX/25 (solo para el letrero)</p>
+                                </div>
+
+                                <div class="space-y-3">
+                                    <label class="flex items-center group cursor-pointer">
+                                        <input type="checkbox" id="tieneEscritoAdicional" 
+                                            class="w-4 h-4 text-gray-800 border-gray-300 rounded-sm focus:ring-gray-500 focus:ring-1">
+                                        <span class="ml-2 text-sm text-gray-700 group-hover:text-gray-900">Hay escrito adicional presentado</span>
+                                    </label>
+
+                                    <div id="escritoAdicionalFields" class="hidden ml-6 space-y-4 bg-gray-50 p-4 rounded-sm border border-gray-200">
+                                        <div class="grid grid-cols-2 gap-4">
+                                            <div>
+                                                <label for="fechaPresentacion" class="block text-xs font-medium text-gray-600 uppercase tracking-wide mb-2">Fecha</label>
+                                                <input type="date" id="fechaPresentacion" 
+                                                    class="w-full px-4 py-2.5 border border-gray-300 rounded-sm focus:outline-none focus:border-gray-500 transition-colors text-sm">
+                                            </div>
+                                            <div>
+                                                <label for="horaPresentacion" class="block text-xs font-medium text-gray-600 uppercase tracking-wide mb-2">Hora</label>
+                                                <input type="time" id="horaPresentacion" 
+                                                    class="w-full px-4 py-2.5 border border-gray-300 rounded-sm focus:outline-none focus:border-gray-500 transition-colors text-sm">
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <label for="caratulaEscrito" class="block text-xs font-medium text-gray-600 uppercase tracking-wide mb-2">Carátula</label>
+                                            <input type="text" id="caratulaEscrito" placeholder="Completar aquí" 
+                                                class="w-full px-4 py-2.5 border border-gray-300 rounded-sm focus:outline-none focus:border-gray-500 transition-colors text-sm">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sección: Representación Legal -->
+                    <div class="space-y-4">
+                        <div class="border-l-2 border-blue-300 pl-6">
+                            <h2 class="text-sm font-semibold text-gray-900 uppercase tracking-wider mb-4">Representación Legal</h2>
+                            
+                            <div class="space-y-4">
+                                <div class="bg-gray-50 p-4 rounded-sm border border-gray-200 space-y-3">
+                                    <label class="block text-xs font-medium text-gray-600 uppercase tracking-wide mb-2">
+                                        Tipo de Representación <span class="text-red-600">*</span>
+                                    </label>
+                                    <label class="flex items-center group cursor-pointer">
+                                        <input type="radio" name="tipoRepresentacion" value="apoderado" id="tipoApoderado" checked
+                                            class="w-4 h-4 text-gray-800 border-gray-300 focus:ring-gray-500 focus:ring-1">
+                                        <span class="ml-2 text-sm text-gray-700 group-hover:text-gray-900">Con Apoderado</span>
+                                    </label>
+                                    <label class="flex items-center group cursor-pointer">
+                                        <input type="radio" name="tipoRepresentacion" value="patrocinante" id="tipoPatrocinante"
+                                            class="w-4 h-4 text-gray-800 border-gray-300 focus:ring-gray-500 focus:ring-1">
+                                        <span class="ml-2 text-sm text-gray-700 group-hover:text-gray-900">Con Patrocinante</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sección: Partes y Representación -->
+                    <div class="space-y-4">
+                        <div class="border-l-2 border-blue-300 pl-6">
+                            <h2 class="text-sm font-semibold text-gray-900 uppercase tracking-wider mb-4">Partes y Abogados</h2>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-medium text-gray-600 uppercase tracking-wide mb-2">
+                                        Abogado/s <span class="text-red-600">*</span>
+                                    </label>
+                                    <div id="abogadosContainer" class="space-y-2"></div>
+                                    <button type="button" onclick="agregarAbogado()" 
+                                        class="mt-3 px-4 py-2 bg-slate-100 text-slate-700 rounded-sm hover:bg-slate-200 transition-colors text-sm font-medium">
+                                        + Agregar Abogado
+                                    </button>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-medium text-gray-600 uppercase tracking-wide mb-2">
+                                        Parte/s Actora/s <span class="text-red-600">*</span>
+                                    </label>
+                                    <div id="actorasContainer" class="space-y-2"></div>
+                                    <button type="button" onclick="agregarActora()" 
+                                        class="mt-3 px-4 py-2 bg-slate-100 text-slate-700 rounded-sm hover:bg-slate-200 transition-colors text-sm font-medium">
+                                        + Agregar Actora
+                                    </button>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-medium text-gray-600 uppercase tracking-wide mb-2">
+                                        Parte/s Demandada/s <span class="text-red-600">*</span>
+                                    </label>
+                                    <div id="demandadasContainer" class="space-y-2"></div>
+                                    <button type="button" onclick="agregarDemandada()" 
+                                        class="mt-3 px-4 py-2 bg-slate-100 text-slate-700 rounded-sm hover:bg-slate-200 transition-colors text-sm font-medium">
+                                        + Agregar Demandada
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sección: Documentación -->
+                    <div class="space-y-4">
+                        <div class="border-l-2 border-blue-300 pl-6">
+                            <h2 class="text-sm font-semibold text-gray-900 uppercase tracking-wider mb-4">Documentación Acompañada</h2>
+                            
+                            <div class="space-y-3">
+                                <label class="flex items-center group cursor-pointer">
+                                    <input type="checkbox" id="docDigital" 
+                                        class="w-4 h-4 text-gray-800 border-gray-300 rounded-sm focus:ring-gray-500 focus:ring-1">
+                                    <span class="ml-2 text-sm text-gray-700 group-hover:text-gray-900">Documentación digital</span>
+                                </label>
+
+                                <label class="flex items-center group cursor-pointer">
+                                    <input type="checkbox" id="docPapel" 
+                                        class="w-4 h-4 text-gray-800 border-gray-300 rounded-sm focus:ring-gray-500 focus:ring-1">
+                                    <span class="ml-2 text-sm text-gray-700 group-hover:text-gray-900">Documentación en papel (caja fuerte)</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sección: Opciones Adicionales -->
+                    <div class="space-y-4">
+                        <div class="border-l-2 border-blue-300 pl-6">
+                            <h2 class="text-sm font-semibold text-gray-900 uppercase tracking-wider mb-4">Opciones Adicionales</h2>
+                            
+                            <div class="space-y-3">
+                                <label class="flex items-center group cursor-pointer">
+                                    <input type="checkbox" id="ofrecioPrueba" checked 
+                                        class="w-4 h-4 text-gray-800 border-gray-300 rounded-sm focus:ring-gray-500 focus:ring-1">
+                                    <span class="ml-2 text-sm text-gray-700 group-hover:text-gray-900">Se ofreció prueba</span>
+                                </label>
+
+                                <label class="flex items-center group cursor-pointer">
+                                    <input type="checkbox" id="ampliacionPlazo" 
+                                        class="w-4 h-4 text-gray-800 border-gray-300 rounded-sm focus:ring-gray-500 focus:ring-1">
+                                    <span class="ml-2 text-sm text-gray-700 group-hover:text-gray-900">Ampliación por distancia (art. 129 CPCC)</span>
+                                </label>
+
+                                <div id="distanciaFields" class="hidden ml-6 space-y-2 bg-gray-50 p-4 rounded-sm border border-gray-200">
+                                    <label for="distanciaKm" class="block text-xs font-medium text-gray-600 uppercase tracking-wide mb-2">Distancia (km)</label>
+                                    <input type="number" id="distanciaKm" placeholder="0" min="0" 
+                                        class="w-full px-4 py-2.5 border border-gray-300 rounded-sm focus:outline-none focus:border-gray-500 transition-colors text-sm">
+                                    <p class="text-xs text-gray-600">1 día por cada 200 km (mínimo 100 km)</p>
+                                </div>
+
+                                <label class="flex items-center group cursor-pointer">
+                                    <input type="checkbox" id="notifOrganismos" 
+                                        class="w-4 h-4 text-gray-800 border-gray-300 rounded-sm focus:ring-gray-500 focus:ring-1">
+                                    <span class="ml-2 text-sm text-gray-700 group-hover:text-gray-900">Notificar a Fiscalía de Estado y Municipio</span>
+                                </label>
+
+                                <label class="flex items-center group cursor-pointer">
+                                    <input type="checkbox" id="vulnerabilidad" 
+                                        class="w-4 h-4 text-gray-800 border-gray-300 rounded-sm focus:ring-gray-500 focus:ring-1">
+                                    <span class="ml-2 text-sm text-gray-700 group-hover:text-gray-900">Vulnerabilidad de la parte actora</span>
+                                </label>
+
+                                <div id="vulnerabilidadCheckboxes" class="hidden ml-6 space-y-2 bg-gray-50 p-4 rounded-sm border border-gray-200">
+                                    <label class="flex items-center group cursor-pointer">
+                                        <input type="checkbox" id="vulnEdad" 
+                                            class="w-4 h-4 text-gray-800 border-gray-300 rounded-sm focus:ring-gray-500 focus:ring-1">
+                                        <span class="ml-2 text-sm text-gray-700">Por edad</span>
+                                    </label>
+                                    <label class="flex items-center group cursor-pointer">
+                                        <input type="checkbox" id="vulnGenero" 
+                                            class="w-4 h-4 text-gray-800 border-gray-300 rounded-sm focus:ring-gray-500 focus:ring-1">
+                                        <span class="ml-2 text-sm text-gray-700">Por género</span>
+                                    </label>
+                                    <label class="flex items-center group cursor-pointer">
+                                        <input type="checkbox" id="vulnEstadoFisico" 
+                                            class="w-4 h-4 text-gray-800 border-gray-300 rounded-sm focus:ring-gray-500 focus:ring-1">
+                                        <span class="ml-2 text-sm text-gray-700">Por estado físico o mental</span>
+                                    </label>
+                                    <label class="flex items-center group cursor-pointer">
+                                        <input type="checkbox" id="vulnCircunstancias" 
+                                            class="w-4 h-4 text-gray-800 border-gray-300 rounded-sm focus:ring-gray-500 focus:ring-1">
+                                        <span class="ml-2 text-sm text-gray-700">Por circunstancias sociales/económicas/culturales</span>
+                                    </label>
+                                </div>
+
+                                <div class="mt-4">
+                                    <label for="juzgado" class="block text-xs font-medium text-gray-600 uppercase tracking-wide mb-2">
+                                        Juzgado <span class="text-red-600">*</span>
+                                    </label>
+                                    <input type="text" id="juzgado" placeholder="Completar aquí" 
+                                        class="w-full px-4 py-2.5 border border-gray-300 rounded-sm focus:outline-none focus:border-gray-500 transition-colors text-sm">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel de Previsualización -->
+            <div class="bg-white rounded-sm shadow-md border border-gray-200 flex flex-col h-[calc(100vh-120px)]">
+                <div class="bg-gray-50 border-b border-gray-200 px-6 py-4">
+                    <h2 class="text-sm font-semibold text-gray-900 uppercase tracking-wider">Previsualización</h2>
+                </div>
+                <div class="p-6 flex-1 overflow-hidden flex flex-col">
+                    <div class="bg-gray-50 p-6 rounded-sm border border-gray-200 flex-1 overflow-y-auto">
+                        <pre id="previsualizacion" class="text-xs text-gray-800 font-mono leading-relaxed"></pre>
+                    </div>
+                </div>
+                <!-- Botones de Acción -->
+                <div class="p-6 pt-0">
+                    <div class="grid grid-cols-2 gap-3 border-t border-gray-200 pt-6">
+                        <button onclick="copiarTexto()" 
+                            class="bg-gradient-to-br from-slate-800 via-slate-700 to-slate-900 hover:from-slate-700 hover:via-slate-600 hover:to-slate-800 text-white font-medium py-3.5 px-6 rounded-sm shadow-lg transform transition-all hover:shadow-xl uppercase tracking-wider text-sm">
+                            📋 Copiar
+                        </button>
+                        <button onclick="descargarWord()" 
+                            class="px-4 py-2 bg-slate-100 text-slate-700 rounded-sm hover:bg-slate-200 transition-colors text-sm font-medium">
+                            💾 Descargar Word
+                        </button>
+                        <button onclick="limpiarFormulario()" 
+                            class="col-span-2 px-3 py-2.5 bg-red-100 text-red-600 rounded-sm hover:bg-red-200 transition-colors text-sm">
+                            🗑️ Limpiar Todo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-8 text-center text-xs text-gray-500 space-y-1">
+            <p class="font-medium text-gray-600">Generador de Providencias - Prescripción Adquisitiva</p>
+            <p>Sistema de generación automática de providencias iniciales</p>
+            <p>Conforme normativa procesal de Corrientes, Argentina</p>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/docx@7.8.2/build/index.js"></script>
+    <script>
+        let abogados = [];
+        let actoras = [];
+        let demandadas = [];
+
+        window.onload = function() {
+            agregarAbogado();
+            agregarActora();
+            agregarDemandada();
+            cargarDatosGuardados();
+            
+            setInterval(guardarDatos, 30000);
+
+            document.querySelectorAll('input, select, textarea').forEach(element => {
+                element.addEventListener('input', generarProvidencia);
+                element.addEventListener('change', generarProvidencia);
+            });
+
+            const hoy = new Date().toISOString().split('T')[0];
+            document.getElementById('fechaProvidencia').value = hoy;
+
+            // Event listeners
+            document.getElementById('tieneEscritoAdicional').addEventListener('change', function() {
+                const fields = document.getElementById('escritoAdicionalFields');
+                if (this.checked) {
+                    fields.classList.remove('hidden');
+                } else {
+                    fields.classList.add('hidden');
+                }
+                generarProvidencia();
+            });
+
+            document.getElementById('ampliacionPlazo').addEventListener('change', function() {
+                const fields = document.getElementById('distanciaFields');
+                if (this.checked) {
+                    fields.classList.remove('hidden');
+                } else {
+                    fields.classList.add('hidden');
+                }
+                generarProvidencia();
+            });
+
+            document.getElementById('vulnerabilidad').addEventListener('change', function() {
+                const checkboxes = document.getElementById('vulnerabilidadCheckboxes');
+                if (this.checked) {
+                    checkboxes.classList.remove('hidden');
+                } else {
+                    checkboxes.classList.add('hidden');
+                }
+                generarProvidencia();
+            });
+
+            generarProvidencia();
+        };
+
+        function agregarAbogado() {
+            const id = Date.now() + Math.random();
+            abogados.push(id);
+            
+            const container = document.getElementById('abogadosContainer');
+            const div = document.createElement('div');
+            div.className = 'flex gap-2 items-center';
+            div.id = 'abogado-' + id;
+            
+            div.innerHTML = `
+                <select data-titulo="${id}" class="px-4 py-2.5 border border-gray-300 rounded-sm focus:outline-none focus:border-gray-500 transition-colors text-sm">
+                    <option value="Dr.">Dr.</option>
+                    <option value="Dra.">Dra.</option>
+                </select>
+                <input type="text" placeholder="Completar aquí" data-abogado="${id}" 
+                    class="flex-1 px-4 py-2.5 border border-gray-300 rounded-sm focus:outline-none focus:border-gray-500 transition-colors text-sm">
+                ${abogados.length > 1 ? `<button class="px-3 py-2.5 bg-red-100 text-red-600 rounded-sm hover:bg-red-200 transition-colors text-sm" onclick="eliminarAbogado(${id})">✕</button>` : ''}
+            `;
+            
+            container.appendChild(div);
+            
+            div.querySelector('input').addEventListener('input', generarProvidencia);
+            div.querySelector('select').addEventListener('change', generarProvidencia);
+        }
+
+        function eliminarAbogado(id) {
+            abogados = abogados.filter(a => a !== id);
+            document.getElementById('abogado-' + id).remove();
+            generarProvidencia();
+        }
+
+        function agregarActora() {
+            const id = Date.now() + Math.random();
+            actoras.push(id);
+            
+            const container = document.getElementById('actorasContainer');
+            const div = document.createElement('div');
+            div.className = 'flex gap-2 items-center';
+            div.id = 'actora-' + id;
+            
+            div.innerHTML = `
+                <select data-tratamiento-actora="${id}" class="px-4 py-2.5 border border-gray-300 rounded-sm focus:outline-none focus:border-gray-500 transition-colors text-sm">
+                    <option value="Sr.">Sr.</option>
+                    <option value="Sra.">Sra.</option>
+                </select>
+                <input type="text" placeholder="Completar aquí" data-actora="${id}" 
+                    class="flex-1 px-4 py-2.5 border border-gray-300 rounded-sm focus:outline-none focus:border-gray-500 transition-colors text-sm">
+                ${actoras.length > 1 ? `<button class="px-3 py-2.5 bg-red-100 text-red-600 rounded-sm hover:bg-red-200 transition-colors text-sm" onclick="eliminarActora(${id})">✕</button>` : ''}
+            `;
+            
+            container.appendChild(div);
+            div.querySelector('input').addEventListener('input', generarProvidencia);
+            div.querySelector('select').addEventListener('change', generarProvidencia);
+        }
+
+        function eliminarActora(id) {
+            actoras = actoras.filter(a => a !== id);
+            document.getElementById('actora-' + id).remove();
+            generarProvidencia();
+        }
+
+        function agregarDemandada() {
+            const id = Date.now() + Math.random();
+            demandadas.push(id);
+            
+            const container = document.getElementById('demandadasContainer');
+            const div = document.createElement('div');
+            div.className = 'flex gap-2 items-center';
+            div.id = 'demandada-' + id;
+            
+            div.innerHTML = `
+                <select data-tratamiento-demandada="${id}" class="px-4 py-2.5 border border-gray-300 rounded-sm focus:outline-none focus:border-gray-500 transition-colors text-sm">
+                    <option value="Sr.">Sr.</option>
+                    <option value="Sra.">Sra.</option>
+                </select>
+                <input type="text" placeholder="Completar aquí" data-demandada="${id}" 
+                    class="flex-1 px-4 py-2.5 border border-gray-300 rounded-sm focus:outline-none focus:border-gray-500 transition-colors text-sm">
+                ${demandadas.length > 1 ? `<button class="px-3 py-2.5 bg-red-100 text-red-600 rounded-sm hover:bg-red-200 transition-colors text-sm" onclick="eliminarDemandada(${id})">✕</button>` : ''}
+            `;
+            
+            container.appendChild(div);
+            div.querySelector('input').addEventListener('input', generarProvidencia);
+            div.querySelector('select').addEventListener('change', generarProvidencia);
+        }
+
+        function eliminarDemandada(id) {
+            demandadas = demandadas.filter(d => d !== id);
+            document.getElementById('demandada-' + id).remove();
+            generarProvidencia();
+        }
+
+        function obtenerAbogados() {
+            const result = [];
+            abogados.forEach(id => {
+                const input = document.querySelector('[data-abogado="' + id + '"]');
+                const select = document.querySelector('[data-titulo="' + id + '"]');
+                if (input && input.value.trim() && select) {
+                    result.push({
+                        titulo: select.value,
+                        nombre: input.value.trim()
+                    });
+                }
+            });
+            return result;
+        }
+
+        function obtenerActoras() {
+            const result = [];
+            actoras.forEach(id => {
+                const input = document.querySelector('[data-actora="' + id + '"]');
+                const select = document.querySelector('[data-tratamiento-actora="' + id + '"]');
+                if (input && input.value.trim() && select) {
+                    result.push({
+                        tratamiento: select.value,
+                        nombre: input.value.trim()
+                    });
+                }
+            });
+            return result;
+        }
+
+        function obtenerDemandadas() {
+            const result = [];
+            demandadas.forEach(id => {
+                const input = document.querySelector('[data-demandada="' + id + '"]');
+                const select = document.querySelector('[data-tratamiento-demandada="' + id + '"]');
+                if (input && input.value.trim() && select) {
+                    result.push({
+                        tratamiento: select.value,
+                        nombre: input.value.trim()
+                    });
+                }
+            });
+            return result;
+        }
+
+        function formatearFecha(fechaISO) {
+            if (!fechaISO) return '[Fecha]';
+            const meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 
+                          'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+            const fecha = new Date(fechaISO + 'T00:00:00');
+            return fecha.getDate() + ' de ' + meses[fecha.getMonth()] + ' de ' + fecha.getFullYear();
+        }
+
+        function formatearHora(horaISO) {
+            if (!horaISO) return '';
+            const partes = horaISO.split(':');
+            return partes[0] + ':' + partes[1] + ' horas';
+        }
+
+        function calcularDiasAmpliacion(km) {
+            if (!km || km <= 0) return 0;
+            return Math.ceil(km / 200);
+        }
+
+        function formatearLista(lista) {
+            if (lista.length === 0) return '[Completar]';
+            if (lista.length === 1) return lista[0];
+            return lista.slice(0, -1).join(', ') + ' y ' + lista[lista.length - 1];
+        }
+
+        function formatearListaConTratamiento(lista) {
+            if (lista.length === 0) return '[Completar]';
+            const textos = lista.map(item => item.tratamiento + ' ' + item.nombre.toUpperCase());
+            if (textos.length === 1) return textos[0];
+            return textos.slice(0, -1).join(', ') + ' y ' + textos[textos.length - 1];
+        }
+
+        function generarProvidencia() {
+            const numeroProvidencia = document.getElementById('numeroProvidencia').value || '[N° Providencia]';
+            const lugar = document.getElementById('lugar').value || '[Lugar]';
+            const fechaProv = formatearFecha(document.getElementById('fechaProvidencia').value);
+            const numeroExp = document.getElementById('numeroExpediente').value || '[N° Expediente]';
+            
+            const tieneEscritoAdicional = document.getElementById('tieneEscritoAdicional').checked;
+            const fechaPres = tieneEscritoAdicional ? formatearFecha(document.getElementById('fechaPresentacion').value) : '';
+            const horaPres = tieneEscritoAdicional ? formatearHora(document.getElementById('horaPresentacion').value) : '';
+            const caratula = tieneEscritoAdicional ? document.getElementById('caratulaEscrito').value : '';
+            
+            const tipoRepresentacion = document.querySelector('input[name="tipoRepresentacion"]:checked').value;
+            const abogadosLista = obtenerAbogados();
+            const actorasLista = obtenerActoras();
+            const demandasLista = obtenerDemandadas();
+            
+            const docDigital = document.getElementById('docDigital').checked;
+            const docPapel = document.getElementById('docPapel').checked;
+            const ofrecioPrueba = document.getElementById('ofrecioPrueba').checked;
+            const ampliacionPlazo = document.getElementById('ampliacionPlazo').checked;
+            const distanciaKm = ampliacionPlazo ? parseFloat(document.getElementById('distanciaKm').value) || 0 : 0;
+            const notifOrganismos = document.getElementById('notifOrganismos').checked;
+            const vulnerabilidad = document.getElementById('vulnerabilidad').checked;
+            const juzgado = document.getElementById('juzgado').value || '[Juzgado]';
+
+            const tiposVulnerabilidad = [];
+            if (vulnerabilidad) {
+                if (document.getElementById('vulnEdad').checked) tiposVulnerabilidad.push('edad');
+                if (document.getElementById('vulnGenero').checked) tiposVulnerabilidad.push('género');
+                if (document.getElementById('vulnEstadoFisico').checked) tiposVulnerabilidad.push('estado físico o mental');
+                if (document.getElementById('vulnCircunstancias').checked) tiposVulnerabilidad.push('circunstancias sociales, económicas, étnicas y/o culturales');
+            }
+
+            let texto = '';
+
+            texto += numeroProvidencia + ' - ' + lugar + ', ' + fechaProv + '\n\n';
+
+            if (tieneEscritoAdicional && caratula && fechaPres && horaPres) {
+                texto += 'Proveyendo demanda y escrito presentado en Fórum el ' + fechaPres + ' a las ' + horaPres + ' ("' + caratula + '"):\n\n';
+            } else {
+                texto += 'Proveyendo demanda:\n\n';
+            }
+
+            const abogadosTextoCompleto = abogadosLista.length > 0 
+                ? abogadosLista.map(a => a.titulo.toUpperCase() + ' ' + a.nombre.toUpperCase())
+                : ['[ABOGADO/A]'];
+            const abogadosTexto = formatearLista(abogadosTextoCompleto);
+            const actoraTextoConTratamiento = formatearListaConTratamiento(actorasLista.length > 0 ? actorasLista : [{tratamiento: '[Sr./Sra.]', nombre: '[NOMBRE ACTOR/A]'}]);
+            const actoraTextoSinTratamiento = actorasLista.length > 0 ? formatearLista(actorasLista.map(a => a.nombre.toUpperCase())) : '[PARTE ACTORA]';
+            
+            if (tipoRepresentacion === 'patrocinante') {
+                texto += '1.- Téngasele por presentad';
+                const primerTratamiento = actorasLista.length > 0 ? actorasLista[0].tratamiento : 'Sr.';
+                if (primerTratamiento === 'Sr.') {
+                    texto += 'o al ' + actoraTextoConTratamiento + ' con el patrocinio letrado ';
+                } else {
+                    texto += 'a a la ' + actoraTextoConTratamiento + ' con el patrocinio letrado ';
+                }
+                
+                const primerTituloAbogado = abogadosLista.length > 0 ? abogadosLista[0].titulo : 'Dr.';
+                if (primerTituloAbogado === 'Dr.') {
+                    texto += 'del ' + abogadosTexto + '.\n\n';
+                } else {
+                    texto += 'de la ' + abogadosTexto + '.\n\n';
+                }
+            } else {
+                const primerTituloAbogado = abogadosLista.length > 0 ? abogadosLista[0].titulo : 'Dr.';
+                if (primerTituloAbogado === 'Dr.') {
+                    texto += '1.- Téngasele por presentado al ' + abogadosTexto + ' en el carácter invocado en nombre ';
+                } else {
+                    texto += '1.- Téngasele por presentada a la ' + abogadosTexto + ' en el carácter invocado en nombre ';
+                }
+                
+                const primerTratamientoActora = actorasLista.length > 0 ? actorasLista[0].tratamiento : 'Sr.';
+                if (primerTratamientoActora === 'Sr.') {
+                    texto += 'del ' + actoraTextoConTratamiento + '.\n\n';
+                } else {
+                    texto += 'de la ' + actoraTextoConTratamiento + '.\n\n';
+                }
+            }
+
+            texto += '2.- Téngase por promovida demanda de prescripción adquisitiva de dominio, en los términos expuestos, la que tramitará bajo las normas del proceso ordinario por audiencias (arts. 438 y siguientes del Código Procesal).\n\n';
+
+            const diasAmpliacion = calcularDiasAmpliacion(distanciaKm);
+            
+            if (ampliacionPlazo && diasAmpliacion > 0) {
+                texto += '3.- De la demanda instaurada, así como de toda la documental obrante en la causa, córrase traslado a la contraria por el término de veinte (20) días más ' + diasAmpliacion + ' día' + (diasAmpliacion === 1 ? '' : 's') + ' en razón de la distancia, para que comparezca, constituya domicilio legal y la conteste, adjunte la documentación que obre en su poder y/u oponga excepciones, bajo apercibimiento de lo dispuesto en los arts. 30, 107 y 452 del Código Procesal.\n\n';
+            } else {
+                texto += '3.- De la demanda instaurada, así como de toda la documental obrante en la causa, córrase traslado a la contraria por el término de veinte (20) días, para que comparezca, constituya domicilio legal y la conteste, adjunte la documentación que obre en su poder y/u oponga excepciones, bajo apercibimiento de lo dispuesto en los arts. 30, 107 y 452 del Código Procesal.\n\n';
+            }
+
+            texto += '4.- A los fines de la notificación y traslado de la demanda, líbrese cédula y/o cédula ley 3556/22.172 si correspondiere, en la que se transcribirán las citadas disposiciones legales y los arts. 30 y 32 del C. P. C. y C. La parte accionante queda a cargo de la confección y presentación de las cédulas o del proyecto de cédula ley cuando corresponda.\n\n';
+
+            texto += '5.- ';
+            if (docDigital && docPapel) {
+                texto += 'Téngase presente la documentación acompañada digitalmente y en soporte papel (reservadas en caja fuerte del Juzgado conforme cargo actuarial correspondiente).';
+            } else if (docDigital) {
+                texto += 'Téngase presente la documentación acompañada digitalmente.';
+            } else if (docPapel) {
+                texto += 'Téngase presente la documentación acompañada en soporte papel (reservadas en caja fuerte del Juzgado conforme cargo actuarial correspondiente).';
+            } else {
+                texto += 'Téngase presente la documentación acompañada.';
+            }
+            
+            if (ofrecioPrueba) {
+                texto += ' Téngase por ofrecidas las restantes pruebas.';
+            }
+            texto += '\n\n';
+
+            texto += '6.- Hágase saber a ambas partes (actora y demandada) que en el término de 15 días de notificadas deberán dar cumplimiento a las cargas de explicar a qué fines ofrecen cada medio probatorio, de modo de analizar la pertinencia y admisibilidad de los mismos, así como también, la profesión y domicilio de los testigos ofrecidos (art. 277 del Código Procesal). Con respecto a estos últimos, hágase saber que en oportunidad de la audiencia preliminar, se reducirá el número a la cantidad legalmente establecida.\n\n';
+
+            const demandadaTextoSinTratamiento = demandasLista.length > 0 ? formatearLista(demandasLista.map(d => d.nombre.toUpperCase())) : '[PARTE DEMANDADA]';
+            const caratulaLetrero = actoraTextoSinTratamiento + ' C/ ' + demandadaTextoSinTratamiento + ' S/ PRESCRIPCION ADQUISITIVA';
+            texto += '7.- La actora, en carácter de carga procesal, deberá colocar un letrero en el acceso del inmueble a usucapir, de 1 m x 1 m, confeccionado con materiales indelebles, visible desde la vía pública, con la siguiente leyenda en letras mayúsculas: "INMUEBLE OBJETO DE PROCESO JUDICIAL - EXPEDIENTE N° ' + numeroExp + ' - ' + caratulaLetrero + ' - ' + juzgado.toUpperCase() + '"; cumplido, comunicar a este Juzgado para la constatación del cumplimiento de la presente medida (Acdo. 07/17 STJ);\n\n';
+
+            texto += '8.- Líbrese Oficio por Secretaría al Registro de la Propiedad Inmueble para la anotación preventiva de litis (art. 1905 del Código Civil y Comercial), autorizando a intervenir en su diligenciamiento ';
+            
+            if (tipoRepresentacion === 'patrocinante') {
+                texto += 'al ' + actoraTextoConTratamiento;
+            } else {
+                const primerTituloAbogado = abogadosLista.length > 0 ? abogadosLista[0].titulo : 'Dr.';
+                if (primerTituloAbogado === 'Dr.') {
+                    texto += 'al ' + abogadosTexto;
+                } else {
+                    texto += 'a la ' + abogadosTexto;
+                }
+            }
+            texto += ', con amplias facultades, incluso sustituir;\n\n';
+
+            if (notifOrganismos) {
+                texto += '9.- Sin perjuicio de no hallarse inscripto el bien a nombre de dichos organismos, notifíquese por cédula la demanda con copia del informe de dominio, tanto a Fiscalía de Estado de la provincia como al Municipio local, por si existiera interés fiscal comprometido.\n\n';
+            }
+
+            const puntoVulnerabilidad = notifOrganismos ? '10' : '9';
+            if (vulnerabilidad && tiposVulnerabilidad.length > 0) {
+                const tiposTexto = formatearLista(tiposVulnerabilidad);
+                texto += puntoVulnerabilidad + '.- Téngase presente la vulnerabilidad por ' + tiposTexto + ', a los efectos de la aplicación del Libro I, Capítulo 6 del Código Procesal.\n\n';
+            }
+
+            const puntoFinal = (notifOrganismos ? 1 : 0) + (vulnerabilidad && tiposVulnerabilidad.length > 0 ? 1 : 0) + 9;
+            texto += puntoFinal + '.- Oportunamente, si correspondiere en derecho.\n\n';
+
+            texto += 'Notifíquese.';
+
+            document.getElementById('previsualizacion').textContent = texto;
+
+            guardarDatos();
+        }
+
+        function copiarTexto() {
+            const texto = document.getElementById('previsualizacion').textContent;
+            
+            const div = document.createElement('div');
+            div.style.fontFamily = 'Times New Roman, Times, serif';
+            div.style.fontSize = '12pt';
+            div.style.lineHeight = '1.5';
+            div.style.textAlign = 'justify';
+            div.style.whiteSpace = 'pre-wrap';
+            div.textContent = texto;
+            div.style.position = 'absolute';
+            div.style.left = '-9999px';
+            document.body.appendChild(div);
+
+            const range = document.createRange();
+            range.selectNodeContents(div);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+
+            try {
+                document.execCommand('copy');
+                selection.removeAllRanges();
+                document.body.removeChild(div);
+                
+                const btn = event.target;
+                const textoOriginal = btn.innerHTML;
+                btn.innerHTML = '✓ Copiado';
+                btn.classList.add('bg-green-600');
+                
+                setTimeout(function() {
+                    btn.innerHTML = textoOriginal;
+                    btn.classList.remove('bg-green-600');
+                }, 2000);
+            } catch (err) {
+                document.body.removeChild(div);
+                alert('No se pudo copiar. Use Ctrl+C');
+            }
+        }
+
+        function descargarWord() {
+            const texto = document.getElementById('previsualizacion').textContent;
+            const numeroProvidencia = document.getElementById('numeroProvidencia').value || 'providencia';
+            
+            // Dividir el texto en párrafos (separados por doble salto de línea)
+            const parrafos = texto.split('\n\n').filter(p => p.trim());
+            
+            // Crear párrafos para el documento
+            const children = parrafos.map(parrafo => {
+                return new docx.Paragraph({
+                    text: parrafo.trim(),
+                    alignment: docx.AlignmentType.JUSTIFIED,
+                    spacing: {
+                        before: 0,
+                        after: 0,
+                        line: 360 // 1.5 de interlineado (240 = single, 360 = 1.5)
+                    },
+                    style: "Normal"
+                });
+            });
+
+            const doc = new docx.Document({
+                sections: [{
+                    properties: {},
+                    children: children
+                }],
+                styles: {
+                    paragraphStyles: [{
+                        id: "Normal",
+                        name: "Normal",
+                        basedOn: "Normal",
+                        next: "Normal",
+                        run: {
+                            font: "Times New Roman",
+                            size: 24 // 12pt (se mide en half-points, por eso 24)
+                        },
+                        paragraph: {
+                            alignment: docx.AlignmentType.JUSTIFIED,
+                            spacing: {
+                                line: 360, // 1.5
+                                before: 0,
+                                after: 0
+                            }
+                        }
+                    }]
+                }
+            });
+
+            docx.Packer.toBlob(doc).then(blob => {
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'Providencia_' + numeroProvidencia.replace('/', '-') + '.docx';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(url);
+            }).catch(error => {
+                console.error('Error al generar el documento:', error);
+                alert('Error al generar el documento Word. Por favor, intente nuevamente.');
+            });
+        }
+
+        function guardarDatos() {
+            const datos = {
+                numeroProvidencia: document.getElementById('numeroProvidencia').value,
+                numeroExpediente: document.getElementById('numeroExpediente').value,
+                lugar: document.getElementById('lugar').value,
+                fechaProvidencia: document.getElementById('fechaProvidencia').value,
+                tieneEscritoAdicional: document.getElementById('tieneEscritoAdicional').checked,
+                fechaPresentacion: document.getElementById('fechaPresentacion').value,
+                horaPresentacion: document.getElementById('horaPresentacion').value,
+                caratulaEscrito: document.getElementById('caratulaEscrito').value,
+                tipoRepresentacion: document.querySelector('input[name="tipoRepresentacion"]:checked').value,
+                abogados: obtenerAbogados(),
+                actoras: obtenerActoras(),
+                demandadas: obtenerDemandadas(),
+                docDigital: document.getElementById('docDigital').checked,
+                docPapel: document.getElementById('docPapel').checked,
+                ofrecioPrueba: document.getElementById('ofrecioPrueba').checked,
+                ampliacionPlazo: document.getElementById('ampliacionPlazo').checked,
+                distanciaKm: document.getElementById('distanciaKm').value,
+                notifOrganismos: document.getElementById('notifOrganismos').checked,
+                vulnerabilidad: document.getElementById('vulnerabilidad').checked,
+                vulnEdad: document.getElementById('vulnEdad').checked,
+                vulnGenero: document.getElementById('vulnGenero').checked,
+                vulnEstadoFisico: document.getElementById('vulnEstadoFisico').checked,
+                vulnCircunstancias: document.getElementById('vulnCircunstancias').checked,
+                juzgado: document.getElementById('juzgado').value
+            };
+
+            localStorage.setItem('providenciaPA', JSON.stringify(datos));
+        }
+
+        function cargarDatosGuardados() {
+            const datos = localStorage.getItem('providenciaPA');
+            if (!datos) return;
+
+            try {
+                const obj = JSON.parse(datos);
+                
+                document.getElementById('numeroProvidencia').value = obj.numeroProvidencia || '';
+                document.getElementById('numeroExpediente').value = obj.numeroExpediente || '';
+                document.getElementById('lugar').value = obj.lugar || '';
+                document.getElementById('fechaProvidencia').value = obj.fechaProvidencia || '';
+                document.getElementById('tieneEscritoAdicional').checked = obj.tieneEscritoAdicional || false;
+                document.getElementById('fechaPresentacion').value = obj.fechaPresentacion || '';
+                document.getElementById('horaPresentacion').value = obj.horaPresentacion || '';
+                document.getElementById('caratulaEscrito').value = obj.caratulaEscrito || '';
+                
+                if (obj.tipoRepresentacion) {
+                    if (obj.tipoRepresentacion === 'apoderado') {
+                        document.getElementById('tipoApoderado').checked = true;
+                    } else {
+                        document.getElementById('tipoPatrocinante').checked = true;
+                    }
+                }
+                
+                document.getElementById('docDigital').checked = obj.docDigital || false;
+                document.getElementById('docPapel').checked = obj.docPapel || false;
+                document.getElementById('ofrecioPrueba').checked = obj.ofrecioPrueba !== undefined ? obj.ofrecioPrueba : true;
+                document.getElementById('ampliacionPlazo').checked = obj.ampliacionPlazo || false;
+                document.getElementById('distanciaKm').value = obj.distanciaKm || '';
+                document.getElementById('notifOrganismos').checked = obj.notifOrganismos || false;
+                document.getElementById('vulnerabilidad').checked = obj.vulnerabilidad || false;
+                document.getElementById('vulnEdad').checked = obj.vulnEdad || false;
+                document.getElementById('vulnGenero').checked = obj.vulnGenero || false;
+                document.getElementById('vulnEstadoFisico').checked = obj.vulnEstadoFisico || false;
+                document.getElementById('vulnCircunstancias').checked = obj.vulnCircunstancias || false;
+                document.getElementById('juzgado').value = obj.juzgado || '';
+
+                if (obj.tieneEscritoAdicional) {
+                    document.getElementById('escritoAdicionalFields').classList.remove('hidden');
+                }
+                if (obj.ampliacionPlazo) {
+                    document.getElementById('distanciaFields').classList.remove('hidden');
+                }
+                if (obj.vulnerabilidad) {
+                    document.getElementById('vulnerabilidadCheckboxes').classList.remove('hidden');
+                }
+
+                if (obj.abogados && obj.abogados.length > 0) {
+                    abogados = [];
+                    document.getElementById('abogadosContainer').innerHTML = '';
+                    obj.abogados.forEach(function(abogado) {
+                        agregarAbogado();
+                        const inputs = document.querySelectorAll('[data-abogado]');
+                        const selects = document.querySelectorAll('[data-titulo]');
+                        inputs[inputs.length - 1].value = abogado.nombre || '';
+                        selects[selects.length - 1].value = abogado.titulo || 'Dr.';
+                    });
+                }
+
+                if (obj.actoras && obj.actoras.length > 0) {
+                    actoras = [];
+                    document.getElementById('actorasContainer').innerHTML = '';
+                    obj.actoras.forEach(function(actora) {
+                        agregarActora();
+                        const inputs = document.querySelectorAll('[data-actora]');
+                        const selects = document.querySelectorAll('[data-tratamiento-actora]');
+                        inputs[inputs.length - 1].value = actora.nombre || actora;
+                        if (actora.tratamiento) {
+                            selects[selects.length - 1].value = actora.tratamiento;
+                        }
+                    });
+                }
+
+                if (obj.demandadas && obj.demandadas.length > 0) {
+                    demandadas = [];
+                    document.getElementById('demandadasContainer').innerHTML = '';
+                    obj.demandadas.forEach(function(demandada) {
+                        agregarDemandada();
+                        const inputs = document.querySelectorAll('[data-demandada]');
+                        const selects = document.querySelectorAll('[data-tratamiento-demandada]');
+                        inputs[inputs.length - 1].value = demandada.nombre || demandada;
+                        if (demandada.tratamiento) {
+                            selects[selects.length - 1].value = demandada.tratamiento;
+                        }
+                    });
+                }
+
+                generarProvidencia();
+            } catch (e) {
+                console.error('Error al cargar datos:', e);
+            }
+        }
+
+        function limpiarFormulario() {
+            if (!confirm('¿Está seguro de que desea limpiar todos los campos?')) {
+                return;
+            }
+
+            document.querySelectorAll('input[type="text"], input[type="number"], input[type="date"], input[type="time"]').forEach(function(el) {
+                el.value = '';
+            });
+
+            document.querySelectorAll('input[type="checkbox"]').forEach(function(el) {
+                el.checked = false;
+            });
+
+            document.getElementById('ofrecioPrueba').checked = true;
+            document.getElementById('tipoApoderado').checked = true;
+
+            const hoy = new Date().toISOString().split('T')[0];
+            document.getElementById('fechaProvidencia').value = hoy;
+
+            document.getElementById('escritoAdicionalFields').classList.add('hidden');
+            document.getElementById('distanciaFields').classList.add('hidden');
+            document.getElementById('vulnerabilidadCheckboxes').classList.add('hidden');
+
+            abogados = [];
+            document.getElementById('abogadosContainer').innerHTML = '';
+            agregarAbogado();
+
+            actoras = [];
+            document.getElementById('actorasContainer').innerHTML = '';
+            agregarActora();
+
+            demandadas = [];
+            document.getElementById('demandadasContainer').innerHTML = '';
+            agregarDemandada();
+
+            localStorage.removeItem('providenciaPA');
+            
+            generarProvidencia();
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+                e.preventDefault();
+                guardarDatos();
+                alert('Datos guardados correctamente');
+            }
+        });
+    </script>
+</body>
+</html>
